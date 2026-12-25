@@ -28,7 +28,7 @@ jobs:
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/app" \
             free60/libxenon:latest \
-            bash -lc 'cd /app/src/bringup && make'
+            bash -lc 'export DEVKITXENON=/usr/local/xenon; export PATH="$PATH:$DEVKITXENON/bin:$DEVKITXENON/usr/bin"; cd /app/src/bringup; make'
 
       - name: Verify ELF artifact exists
         run: |
