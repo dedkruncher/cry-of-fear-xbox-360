@@ -16,7 +16,14 @@ References:
 
 The Free60 example project documents libXenon applications as `.elf32` files launched by XeLL Reloaded, normally from a FAT32 USB drive (as `xenon.elf`) or via TFTP. This is **not** an XEX and is not directly equivalent to an Aurora GOD title.
 
-Therefore the first build target in this repository is a XeLL-loadable ELF hardware probe. It is not represented as an Aurora-ready game. A later Aurora-friendly route must be researched and verified separately, for example a supported XeLL launcher integration or a separately built XEX using a legitimate XDK-compatible toolchain. Do not rename an ELF to XEX or wrap it as GOD: that does not convert the executable format.
+A documented route to reach XeLL from the dashboard exists: DashLaunch's XellLaunch feature can boot a XeLL binary from the HDD or USB. That gives us a possible Aurora-adjacent test route: start XellLaunch from the dashboard, then let XeLL load the libXenon ELF. This is a two-stage homebrew launch, not a native Aurora game entry. The exact DashLaunch/XeLL version and return-to-dashboard behavior still need hardware verification.
+
+References:
+
+- https://consolemods.org/wiki/Xbox_360%3AXeLL
+- https://consolemods.org/wiki/Xbox_360%3AHomebrew_Apps_List
+
+Do not rename an ELF to XEX or wrap it as GOD: that does not convert the executable format. A native Aurora-scannable XEX remains a separate future route and may require a legitimate XDK-compatible toolchain.
 
 ### Current build probe
 
@@ -53,7 +60,7 @@ Reference: https://github.com/caixax/ReCoF/blob/main/docs/feasibility/cpu_gpu.md
 
 1. Build the libXenon diagnostic ELF in GitHub Actions.
 2. Have the owner test the ELF through XeLL Reloaded on the RGH3 console.
-3. Investigate how the chosen Aurora setup can launch XeLL homebrew; do not assume direct ELF/GOD compatibility.
+3. If desired, reach XeLL through DashLaunch's XellLaunch feature; verify the exact console setup before relying on it.
 4. Inventory the engine's platform dependencies and source provenance.
 5. Prototype file I/O and input/audio abstractions.
 6. Establish a renderer feasibility prototype before importing any large engine subsystem.
