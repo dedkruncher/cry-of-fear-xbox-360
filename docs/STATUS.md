@@ -24,6 +24,7 @@
 - [x] Successfully compile the bring-up ELF with the public Free60 libXenon image
 - [x] Verify the ELF exists and upload the workflow artifact
 - [x] Add safe XeLL USB smoke-test instructions
+- [x] Add CI checks for ELF32, big-endian byte order, and PowerPC machine type (new checks await a fresh CI run)
 - [x] Document distinction between ELF, XEX, Aurora launching, and GOD packaging
 
 ## Verified build
