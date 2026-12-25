@@ -29,7 +29,7 @@ export DEPSDIR := $(CURDIR)/$(BUILD)
 
 CFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
 CPPFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.cpp)))
-OFILES   := $(CPPFILES:.cpp=.o) $(CFILES:.c=.o)
+export OFILES := $(CPPFILES:.cpp=.o) $(CFILES:.c=.o)
 
 ifeq ($(strip $(CPPFILES)),)
 export LD := $(CC)
