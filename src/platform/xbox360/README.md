@@ -1,16 +1,25 @@
 # Xbox 360 platform layer
 
-This directory is reserved for the native console implementation.
+The first hardware probe lives in `src/bringup/` and uses the public libXenon API. This directory is reserved for reusable platform services once their APIs and runtime assumptions are verified.
 
-No platform code is added yet because the compiler, SDK headers, runtime APIs, and target ABI have not been identified. Guessing these interfaces would create code that looks plausible but cannot be built or safely tested.
+## Current execution model
 
-Before implementation, record:
+- libXenon targets bare-metal Xbox 360 homebrew and emits a PowerPC ELF for XeLL Reloaded.
+- This is not a Microsoft XEX.
+- Aurora launch integration is a separate requirement and must be tested rather than assumed.
+- A later XEX target may require a different legitimate development toolchain/runtime.
 
-- compiler and linker versions;
-- target CPU/ABI and calling convention;
-- available C/C++ standard library support;
-- XEX entry-point and subsystem requirements;
-- video, controller, audio, filesystem, thread, and logging APIs;
-- deployment and hardware-debug procedure.
+## Platform services to implement
 
-The first implementation should be a minimal diagnostic XEX, not an attempt to compile the entire game at once.
+- file access and path normalization;
+- monotonic time and sleep;
+- memory allocation and diagnostics;
+- threads, synchronization, and atomics;
+- controller input;
+- audio output;
+- logging and crash diagnostics;
+- Xenos GPU resource and presentation abstractions.
+
+Before implementing a service, record the exact headers, APIs, ABI assumptions, and hardware test used. Avoid guessed function names and unverified SDK interfaces.
+
+The first milestone is a small working platform layer, not a direct compile of the entire Windows game.
