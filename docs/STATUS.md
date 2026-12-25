@@ -21,11 +21,21 @@
 - [x] Record DeCoF/ReCoF source-provenance and license constraints
 - [x] Add minimal libXenon video/USB/controller diagnostic source
 - [x] Add GitHub Actions workflow to build a XeLL ELF artifact
+- [x] Successfully compile the bring-up ELF with the public Free60 libXenon image
+- [x] Verify the ELF exists and upload the workflow artifact
+- [x] Add safe XeLL USB smoke-test instructions
 - [x] Document distinction between ELF, XEX, Aurora launching, and GOD packaging
+
+## Verified build
+
+- Workflow run: https://github.com/dedkruncher/cry-of-fear-xbox-360/actions/runs/51744852997
+- Result: success (build, ELF verification, artifact upload)
+- Artifact: `cryoffear-x360-bringup-elf32`
+- Artifact SHA-256: `6906a42968479e5ca6132b3c6ca84abce82bb69d5e57d90ebd0dc8d32b26e99a`
+- This is a diagnostic ELF, not Cry of Fear and not an Aurora-scannable XEX.
 
 ## Outstanding
 
-- [ ] Observe a successful GitHub Actions build
 - [ ] Boot the ELF through XeLL Reloaded on the physical RGH3 console
 - [ ] Verify controller and video behavior on hardware
 - [ ] Verify an Aurora-accessible launch route
@@ -38,6 +48,6 @@
 
 ## Developer environment
 
-The developer has no PC. GitHub Actions is therefore used as the remote build environment for the initial open-source toolchain. A console-side boot test still requires someone with access to the Xbox 360 and a way to transfer the artifact to it.
+The developer has no PC. GitHub Actions is therefore used as the remote build environment for the initial open-source toolchain. The first artifact is available for download from the linked Actions run. A console-side boot test still requires access to the Xbox 360 and a way to transfer the artifact to a FAT32 USB drive; a phone with USB-OTG may be sufficient.
 
 Do not send passwords, access tokens, console keys, NAND dumps, proprietary SDK binaries, or copyrighted game assets.
