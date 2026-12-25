@@ -1,0 +1,14 @@
+# Generated libXenon build output
+src/bringup/build/
+src/bringup/*.elf
+src/bringup/*.elf32
+src/bringup/*.map
+
+# Local build and IDE files
+build/
+dist/
+*.o
+*.d
+*.map
+.vscode/
+.idea/
