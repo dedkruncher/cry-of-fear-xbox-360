@@ -79,7 +79,7 @@ Test, in order:
 
 ## Current blockers
 
-- The diagnostic ELF has been added, but CI has not yet been observed passing.
+- The diagnostic ELF builds successfully in CI, including ELF32/big-endian/PowerPC checks.
 - No physical-console boot test has been performed.
 - No Aurora-compatible final launch route has been verified.
 - No playable engine/game port exists.
