@@ -31,10 +31,15 @@ jobs:
             "$IMAGE" \
             bash -lc 'export DEVKITXENON=/usr/local/xenon; export PATH="$PATH:$DEVKITXENON/bin:$DEVKITXENON/usr/bin"; cd /app/src/bringup; make'
 
-      - name: Verify ELF artifact exists
+      - name: Verify ELF format and Xbox 360 target architecture
         run: |
-          test -s src/bringup/cryoffear_x360_bringup.elf32
-          file src/bringup/cryoffear_x360_bringup.elf32
+          ELF=src/bringup/cryoffear_x360_bringup.elf32
+          test -s "$ELF"
+          file "$ELF"
+          readelf -h "$ELF" | tee /tmp/elf-header.txt
+          grep -q "ELF32" /tmp/elf-header.txt
+          grep -q "2's complement, big endian" /tmp/elf-header.txt
+          grep -q "PowerPC" /tmp/elf-header.txt
 
       - name: Upload XeLL ELF artifact
         uses: actions/upload-artifact@v4
