@@ -5,10 +5,14 @@ on:
     branches: [main, xbox360-port]
     paths:
       - "src/bringup/**"
+      - "src/platform/xbox360/**"
+      - "tests/**"
       - ".github/workflows/libxenon-bringup.yml"
   pull_request:
     paths:
       - "src/bringup/**"
+      - "src/platform/xbox360/**"
+      - "tests/**"
       - ".github/workflows/libxenon-bringup.yml"
   workflow_dispatch:
 
@@ -16,6 +20,19 @@ permissions:
   contents: read
 
 jobs:
+  path-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Compile and run portable path tests
+        run: |
+          cc -std=c99 -Wall -Wextra -Werror -pedantic \
+            -Isrc/platform/xbox360/include \
+            src/platform/xbox360/common/path.c tests/path_normalize_test.c \
+            -o /tmp/path_normalize_test
+          /tmp/path_normalize_test
+
   build:
     runs-on: ubuntu-latest
     steps:
