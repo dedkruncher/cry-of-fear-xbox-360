@@ -24,10 +24,11 @@ jobs:
 
       - name: Build with the public Free60 libXenon image
         run: |
-          docker pull free60/libxenon:latest
+          IMAGE="free60/libxenon@sha256:0effcbbb6f14d0257cc815942da33e13d3ed4b424c87a86a817d03144f810e16"
+          docker pull "$IMAGE"
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/app" \
-            free60/libxenon:latest \
+            "$IMAGE" \
             bash -lc 'export DEVKITXENON=/usr/local/xenon; export PATH="$PATH:$DEVKITXENON/bin:$DEVKITXENON/usr/bin"; cd /app/src/bringup; make'
 
       - name: Verify ELF artifact exists
