@@ -15,9 +15,10 @@ SOURCES  := source
 DATA     :=
 INCLUDES :=
 
-CFLAGS   := -g -O2 -Wall $(MACHDEP) $(INCLUDE)
-CXXFLAGS := $(CFLAGS)
-LDFLAGS  := -g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(notdir $@).map
+# Keep these recursive: INCLUDE is populated below from the libXenon rules.
+CFLAGS   = -g -O2 -Wall $(MACHDEP) $(INCLUDE)
+CXXFLAGS = $(CFLAGS)
+LDFLAGS  = -g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(notdir $@).map
 LIBS     := -lxenon -lm
 LIBDIRS  :=
 
