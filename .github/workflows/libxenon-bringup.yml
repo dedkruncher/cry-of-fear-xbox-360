@@ -27,9 +27,8 @@ jobs:
           docker pull free60/libxenon:latest
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/app" \
-            -w /app/src/bringup \
             free60/libxenon:latest \
-            make
+            bash -lc 'cd /app/src/bringup && make'
 
       - name: Verify ELF artifact exists
         run: |
