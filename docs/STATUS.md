@@ -1,7 +1,8 @@
 # Project status
 
-**Current phase:** 0 — source and toolchain audit  
+**Current phase:** 1 — libXenon bring-up  
 **Playable build:** none  
+**XEX/GOD build:** none  
 **Hardware verification:** none
 
 ## Confirmed target
@@ -10,24 +11,33 @@
 - RGH3
 - Aurora dashboard
 - Internal HDD
-- Goal: preserve the original Cry of Fear experience as completely as the platform allows
+- Goal: preserve the original Cry of Fear experience as completely as technically and legally possible
 
-## Repository setup
+## Completed in repository
 
-- [x] Initialize repository documentation
+- [x] Initialize project documentation
 - [x] Create isolated `xbox360-port` development branch
-- [ ] Import or reference audited upstream engine source
-- [ ] Record source licenses and provenance
-- [ ] Confirm PC operating system and hardware
-- [ ] Confirm legitimate Xbox 360 development toolchain
-- [ ] Build minimal XEX
-- [ ] Verify on physical console
+- [x] Research public Free60/libXenon toolchain
+- [x] Record DeCoF/ReCoF source-provenance and license constraints
+- [x] Add minimal libXenon video/USB/controller diagnostic source
+- [x] Add GitHub Actions workflow to build a XeLL ELF artifact
+- [x] Document distinction between ELF, XEX, Aurora launching, and GOD packaging
 
-## Required information from developer
+## Outstanding
 
-1. PC operating system (Windows 10/11, Linux, or macOS).
-2. CPU model and installed RAM.
-3. Whether a legitimate Xbox 360 development toolchain is already installed; if so, its name/version.
-4. Whether the developer has a legally obtained Cry of Fear source tree and which project/revision it comes from.
+- [ ] Observe a successful GitHub Actions build
+- [ ] Boot the ELF through XeLL Reloaded on the physical RGH3 console
+- [ ] Verify controller and video behavior on hardware
+- [ ] Verify an Aurora-accessible launch route
+- [ ] Complete engine dependency and renderer audit
+- [ ] Obtain/confirm source permissions for every component to be ported
+- [ ] Build a renderer prototype
+- [ ] Load a Cry of Fear test map
+- [ ] Achieve gameplay completeness
+- [ ] Produce and verify final Aurora-compatible package
 
-Do not send passwords, access tokens, console keys, NAND dumps, or proprietary SDK binaries.
+## Developer environment
+
+The developer has no PC. GitHub Actions is therefore used as the remote build environment for the initial open-source toolchain. A console-side boot test still requires someone with access to the Xbox 360 and a way to transfer the artifact to it.
+
+Do not send passwords, access tokens, console keys, NAND dumps, proprietary SDK binaries, or copyrighted game assets.
