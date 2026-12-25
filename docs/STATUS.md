@@ -24,16 +24,29 @@
 - [x] Successfully compile the bring-up ELF with the public Free60 libXenon image
 - [x] Verify the ELF exists and upload the workflow artifact
 - [x] Add safe XeLL USB smoke-test instructions
-- [x] Add CI checks for ELF32, big-endian byte order, and PowerPC machine type (new checks await a fresh CI run)
+- [x] Add CI checks for ELF32, big-endian byte order, and PowerPC machine type
+- [x] Define a portable platform-layer boundary and implement relative-path normalization
+- [x] Add host-side unit tests for path normalization
+- [x] Add CI job to compile and run platform helper tests
 - [x] Document distinction between ELF, XEX, Aurora launching, and GOD packaging
 
 ## Verified build
 
-- Workflow run: https://github.com/dedkruncher/cry-of-fear-xbox-360/actions/runs/51744852997
+- Latest run with ELF architecture checks: https://github.com/dedkruncher/cry-of-fear-xbox-360/actions/runs/51753834760
+- Result: success (build, ELF32/big-endian/PowerPC verification, artifact upload)
+
+
+- Workflow run: https://github.com/dedkruncher/cry-of-fear-xbox-360/actions/runs/51753834760
 - Result: success (build, ELF verification, artifact upload)
 - Artifact: `cryoffear-x360-bringup-elf32`
 - Artifact SHA-256: `6906a42968479e5ca6132b3c6ca84abce82bb69d5e57d90ebd0dc8d32b26e99a`
 - This is a diagnostic ELF, not Cry of Fear and not an Aurora-scannable XEX.
+
+## Current platform-layer implementation
+
+- Relative path helper converts backslashes, collapses repeated separators and `.` components, and rejects absolute, drive-qualified, and parent-traversal paths.
+- Host-side unit tests are wired into CI. This helper is lexical only; it does not perform filesystem I/O.
+- File I/O, timing, input, audio, threading, and Xenos rendering backends are not implemented.
 
 ## Outstanding
 
