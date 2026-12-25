@@ -1,0 +1,45 @@
+name: libXenon bring-up
+
+on:
+  push:
+    branches: [main, xbox360-port]
+    paths:
+      - "src/bringup/**"
+      - ".github/workflows/libxenon-bringup.yml"
+  pull_request:
+    paths:
+      - "src/bringup/**"
+      - ".github/workflows/libxenon-bringup.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build with the public Free60 libXenon image
+        run: |
+          docker pull free60/libxenon:latest
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/app" \
+            -w /app/src/bringup \
+            free60/libxenon:latest \
+            make
+
+      - name: Verify ELF artifact exists
+        run: |
+          test -s src/bringup/cryoffear_x360_bringup.elf32
+          file src/bringup/cryoffear_x360_bringup.elf32
+
+      - name: Upload XeLL ELF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cryoffear-x360-bringup-elf32
+          path: src/bringup/cryoffear_x360_bringup.elf32
+          if-no-files-found: error
+          retention-days: 14
